@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Atividade Jinja</title>
+</head>
+<body>
+
+    <h1>Resolução da Atividade Jinja</h1>
+    <hr>
+
+    <h3>Exercício 1:</h3>
+    <p>Olá, {{ nome }}</p>
+    <hr>
+
+    <h3>Exercício 2:</h3>
+    <p>Nome: {{ nome }}</p>
+    <p>Idade: {{ idade }} anos</p>
+    <hr>
+
+    <h3>Exercício 3:</h3>
+    <p>Nome do usuário: {{ usuario.nome }}</p>
+    <p>E-mail do usuário: {{ usuario.email }}</p>
+    <hr>
+
+    <h3>Exercício 4:</h3>
+    <ul>
+        {% for aluno in alunos %}
+            <li>{{ aluno }}</li>
+        {% endfor %}
+    </ul>
+    <hr>
+
+    <h3>Exercício 5:</h3>
+    <p>Nota final: {{ nota }}</p>
+    <p>Status: 
+        {% if nota >= 7 %}
+            <strong>Aprovado</strong>
+        {% else %}
+            <strong>Reprovado</strong>
+        {% endif %}
+    </p>
+
+</body>
+</html>
