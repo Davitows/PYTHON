@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica Web</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="calculator-container">
+        <h1>Calculadora Web</h1>
+        
+        <form method="POST" action="{{ url_for('index') }}" id="calcForm">
+            
+            <div class="form-group">
+                <label for="operacao">Operação Desejada</label>
+                {% set op = request.form.get('operacao', '+') %}
+                <select id="operacao" name="operacao" required onchange="ajustarFormulario()">
+                    <option value="+" {% if op == '+' %}selected{% endif %}>+ Adição</option>
+                    <option value="-" {% if op == '-' %}selected{% endif %}>- Subtração</option>
+                    <option value="*" {% if op == '*' %}selected{% endif %}>× Multiplicação</option>
+                    <option value="/" {% if op == '/' %}selected{% endif %}>÷ Divisão</option>
+                    <option value="**" {% if op == '**' %}selected{% endif %}>^ Potência</option>
+                    <option value="sqrt" {% if op == 'sqrt' %}selected{% endif %}>√ Raiz Quadrada</option>
+                    <option value="log" {% if op == 'log' %}selected{% endif %}>log Logaritmo</option>
+                    <option value="bhaskara" {% if op == 'bhaskara' %}selected{% endif %}>x² Equação de Bhaskara</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="grupo-num1">
+                <label for="num1" id="label-num1">Primeiro número</label>
+                <input type="number" id="num1" name="num1" step="any" required 
+                       value="{{ request.form.get('num1', '') }}">
+            </div>
+
+            <div class="form-group" id="grupo-num2">
+                <label for="num2" id="label-num2">Segundo número</label>
+                <input type="number" id="num2" name="num2" step="any"
+                       value="{{ request.form.get('num2', '') }}">
+            </div>
+
+            <div class="form-group" id="grupo-num3" style="display: none;">
+                <label for="num3" id="label-num3">Coeficiente 'c'</label>
+                <input type="number" id="num3" name="num3" step="any"
+                       value="{{ request.form.get('num3', '') }}">
+            </div>
+
+            <button type="submit" class="btn-calcular">Calcular</button>
+        </form>
+
+        {% if etapas or resultados %}
+            <div class="resultado-container {% if status_erro %}erro-style{% endif %}">
+                <h3>Resultado do Servidor</h3>
+                <div class="etapas-box">{{ etapas | safe }}</div>
+                <div class="valor-final"><strong>Final:</strong> {{ resultados }}</div>
+            </div>
+        {% endif %}
+
+        <div class="action-footer">
+            <a href="{{ url_for('index') }}" class="btn-limpar">Limpar / Nova Conta</a>
+        </div>
+    </div>
+
+    <script>
+        function ajustarFormulario() {
+            const operacao = document.getElementById("operacao").value;
+            
+            const labelNum1 = document.getElementById("label-num1");
+            const grupoNum2 = document.getElementById("grupo-num2");
+            const labelNum2 = document.getElementById("label-num2");
+            const num2 = document.getElementById("num2");
+            
+            const grupoNum3 = document.getElementById("grupo-num3");
+            const num3 = document.getElementById("num3");
+
+            // Configuração Reset
+            grupoNum2.style.display = "block";
+            num2.required = true;
+            grupoNum3.style.display = "none";
+            num3.required = false;
+
+            if (operacao === "sqrt") {
+                labelNum1.textContent = "Número (Radicando)";
+                grupoNum2.style.display = "none";
+                num2.required = false;
+                num2.value = "";
+            } else if (operacao === "bhaskara") {
+                labelNum1.textContent = "Coeficiente 'a'";
+                labelNum2.textContent = "Coeficiente 'b'";
+                grupoNum3.style.display = "block";
+                num3.required = true;
+            } else if (operacao === "log") {
+                labelNum1.textContent = "Logaritmando (Número)";
+                labelNum2.textContent = "Base (Deixe vazio para Log Natural)";
+                num2.required = false; 
+            } else {
+                labelNum1.textContent = "Primeiro número";
+                labelNum2.textContent = "Segundo número";
+            }
+        }
+        window.onload = ajustarFormulario;
+    </script>
+</body>
+</html>
