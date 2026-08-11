@@ -1,0 +1,185 @@
+/* ===================================================
+   Painel de Tarefas - tema vermelho
+   =================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Patrick+Hand&display=swap');
+
+:root{
+    --bs-primary: #d90429;
+    --bs-primary-rgb: 217, 4, 41;
+    --bs-link-color: #d90429;
+    --bs-link-hover-color: #a3021d;
+}
+
+* {
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: #fff5f5;
+}
+
+/* titulo com fonte "de caderno" pra dar aquele ar caseiro */
+h3, h4, h5, .navbar-brand {
+    font-family: 'Patrick Hand', cursive;
+    letter-spacing: 0.5px;
+}
+
+/* -------- NAVBAR -------- */
+.navbar.bg-dark {
+    background-color: #b3001b !important;
+    background-image: linear-gradient(90deg, #b3001b 0%, #7a0012 100%);
+    border-bottom: 4px solid #ffd6d6;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+}
+
+.navbar .nav-link {
+    font-weight: 600;
+}
+
+.navbar .nav-link:hover {
+    color: #ffd6d6 !important;
+    text-decoration: underline wavy;
+}
+
+/* -------- BOTOES -------- */
+.btn-primary {
+    background-color: #d90429;
+    border-color: #d90429;
+    border-width: 2px;
+    font-weight: 600;
+    box-shadow: 2px 2px 0px #7a0012;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #a3021d;
+    border-color: #a3021d;
+    box-shadow: 1px 1px 0px #7a0012;
+    transform: translate(1px, 1px);
+}
+
+.btn-outline-primary {
+    color: #d90429;
+    border-color: #d90429;
+    border-width: 2px;
+    font-weight: 600;
+}
+
+.btn-outline-primary:hover {
+    background-color: #d90429;
+    border-color: #d90429;
+}
+
+.btn-outline-danger {
+    border-width: 2px;
+    font-weight: 600;
+}
+
+/* -------- CARDS DE TAREFA -------- */
+.card-tarefa .card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 2px solid #f3b6bd;
+    border-radius: 14px;
+    box-shadow: 3px 3px 0px #f3b6bd;
+}
+
+.card-tarefa .card:hover {
+    transform: translateY(-3px) rotate(-0.4deg);
+    box-shadow: 5px 5px 0px #d90429;
+    border-color: #d90429;
+}
+
+.card-tarefa .titulo {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.25rem;
+    color: #7a0012;
+}
+
+/* card de login/cadastro/tarefa */
+.card.shadow-sm {
+    border: 2px solid #f3b6bd;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0px #f3b6bd !important;
+}
+
+/* -------- ALERTAS -------- */
+.alert-info {
+    background-color: #fff0f0;
+    border: 2px dashed #d90429;
+    color: #7a0012;
+}
+
+.alert-success {
+    border-left: 5px solid #198754;
+}
+
+.alert-danger {
+    border-left: 5px solid #d90429;
+}
+
+/* -------- BADGES DE STATUS (mantidas com significado, so um toque avermelhado) -------- */
+.status-badge {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    border: 1px solid rgba(0,0,0,0.15);
+}
+
+/* -------- FORMULARIOS -------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: #d90429;
+    box-shadow: 0 0 0 0.2rem rgba(217, 4, 41, 0.25);
+}
+
+/* rodapezinho de "trabalho escolar" */
+.container::after {
+    content: "feito com \2764 no Painel de Tarefas";
+    display: block;
+    text-align: center;
+    font-family: 'Patrick Hand', cursive;
+    color: #d98a91;
+    font-size: 0.85rem;
+    margin: 2.5rem 0 1rem;
+}
+
+/* -------- MODO ESCURO -------- */
+body.modo-escuro {
+    background-color: #1a0f10;
+    color: #f6dede;
+}
+
+body.modo-escuro .card {
+    background-color: #2a1416;
+    color: #f6dede;
+    border-color: #5c1a22;
+}
+
+body.modo-escuro .card-tarefa .card:hover {
+    box-shadow: 5px 5px 0px #d90429;
+}
+
+body.modo-escuro .alert-info {
+    background-color: #2a1416;
+    color: #f6dede;
+    border-color: #d90429;
+}
+
+body.modo-escuro .form-control,
+body.modo-escuro .form-select {
+    background-color: #33191c;
+    color: #f6dede;
+    border-color: #5c1a22;
+}
+
+body.modo-escuro .text-muted {
+    color: #cfa3a7 !important;
+}
+
+body.modo-escuro .container::after {
+    color: #7a3f44;
+}

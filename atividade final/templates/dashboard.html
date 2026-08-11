@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block titulo %}Dashboard - Painel de Tarefas{% endblock %}
+{% block conteudo %}
+
+<div class="alert alert-info d-flex align-items-center">
+    <i class="bi bi-quote fs-4 me-2"></i>
+    <span><em>"{{ frase }}"</em></span>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h3><i class="bi bi-list-task"></i> Minhas Tarefas</h3>
+
+    <div class="d-flex align-items-center gap-2">
+        <label class="fw-bold mb-0">Filtrar:</label>
+        <select id="filtroStatus" class="form-select form-select-sm" style="width: auto;">
+            <option value="todas">Todas</option>
+            <option value="pendente">Pendente</option>
+            <option value="em andamento">Em andamento</option>
+            <option value="concluida">Concluída</option>
+        </select>
+        <a href="{{ url_for('nova_tarefa') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle"></i> Nova Tarefa
+        </a>
+    </div>
+</div>
+
+<div id="listaTarefas" class="row g-3">
+    <!-- As tarefas são renderizadas aqui via JavaScript -->
+</div>
+
+<template id="templateTarefa">
+    <div class="col-md-4 card-tarefa">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title titulo"></h5>
+                <p class="card-text descricao"></p>
+                <span class="badge status-badge mb-2"></span>
+                <div class="d-flex gap-2 mt-2">
+                    <a href="#" class="btn btn-sm btn-outline-primary link-editar">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </a>
+                    <a href="#" class="btn btn-sm btn-outline-danger link-excluir"
+                       onclick="return confirm('Tem certeza que deseja excluir esta tarefa?');">
+                        <i class="bi bi-trash"></i> Excluir
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+const coresStatus = {
+    'pendente': 'bg-warning text-dark',
+    'em andamento': 'bg-primary',
+    'concluida': 'bg-success'
+};
+
+function renderizarTarefas(tarefas) {
+    const container = document.getElementById('listaTarefas');
+    const template = document.getElementById('templateTarefa');
+    container.innerHTML = '';
+
+    if (tarefas.length === 0) {
+        container.innerHTML = '<p class="text-muted">Nenhuma tarefa encontrada.</p>';
+        return;
+    }
+
+    tarefas.forEach(tarefa => {
+        const clone = template.content.cloneNode(true);
+        clone.querySelector('.titulo').textContent = tarefa.titulo;
+        clone.querySelector('.descricao').textContent = tarefa.descricao || 'Sem descrição.';
+        const badge = clone.querySelector('.status-badge');
+        badge.textContent = tarefa.status;
+        badge.className = 'badge status-badge mb-2 ' + (coresStatus[tarefa.status] || 'bg-secondary');
+        clone.querySelector('.link-editar').href = `/editar/${tarefa.id}`;
+        clone.querySelector('.link-excluir').href = `/excluir/${tarefa.id}`;
+        container.appendChild(clone);
+    });
+}
+
+function carregarTarefas(status = 'todas') {
+    fetch(`/api/tarefas/filtro?status=${encodeURIComponent(status)}`)
+        .then(res => res.json())
+        .then(tarefas => renderizarTarefas(tarefas))
+        .catch(err => console.error('Erro ao carregar tarefas:', err));
+}
+
+document.getElementById('filtroStatus').addEventListener('change', function () {
+    carregarTarefas(this.value);
+});
+
+document.addEventListener('DOMContentLoaded', () => carregarTarefas());
+</script>
+{% endblock %}
